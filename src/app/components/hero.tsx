@@ -19,13 +19,13 @@ const Hero = () => {
       <ThreeScene />
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-background/50 to-transparent">
         <div className="relative z-10 px-4">
-          <h1 className="text-5xl font-black tracking-tight font-headline sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-br from-purple-400 via-pink-500 to-red-500">
+          <h1 className="text-5xl font-black tracking-tight font-headline sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-br from-fuchsia-500 via-orange-400 to-yellow-300">
             Nitin Sharma
           </h1>
           <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground sm:text-xl md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-accent">
             Data Analyst | ML Engineer
           </p>
-           <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary-foreground">
+           <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg bg-clip-text text-transparent bg-gradient-to-r from-teal-300 via-blue-400 to-purple-400">
             B.Tech Student at NIT Durgapur
           </p>
           <div className="mt-8 flex justify-center gap-4">
