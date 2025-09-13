@@ -58,7 +58,7 @@ export default function Quotes() {
             <CarouselItem key={index}>
               <div className="p-1">
                 <Card className="glass-card">
-                  <CardContent className="flex flex-col items-center justify-center p-6 text-center">
+                  <CardContent className="flex flex-col items-center justify-center p-6 text-center min-h-[250px]">
                     <Quote className="w-12 h-12 text-primary mb-4" />
                     <p className="text-xl md:text-2xl font-medium text-foreground mb-4">
                       "{item.quote}"
