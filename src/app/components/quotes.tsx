@@ -44,7 +44,7 @@ export default function Quotes() {
             Words of Wisdom
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            A few quotes that inspire my work in data and analytics.
+            A few quotes that inspire my work in Data and Analytics.
             </p>
       </div>
       <Carousel
@@ -57,7 +57,7 @@ export default function Quotes() {
           {quotes.map((item, index) => (
             <CarouselItem key={index}>
               <div className="p-1">
-                <Card className="bg-transparent border-0 shadow-none">
+                <Card className="glass-card">
                   <CardContent className="flex flex-col items-center justify-center p-6 text-center">
                     <Quote className="w-12 h-12 text-primary mb-4" />
                     <p className="text-xl md:text-2xl font-medium text-foreground mb-4">
