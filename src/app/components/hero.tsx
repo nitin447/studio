@@ -25,7 +25,7 @@ const Hero = () => {
           <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground sm:text-xl md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-accent">
             Data Analyst | ML Engineer
           </p>
-           <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg">
+           <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg bg-clip-text text-transparent bg-gradient-to-r from-primary via-accent to-primary-foreground">
             B.Tech Student at NIT Durgapur
           </p>
           <div className="mt-8 flex justify-center gap-4">
