@@ -42,11 +42,13 @@ export default function Certifications() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {certificationData.map((cert, index) => (
-          <Card key={cert.title} className="glass-card flex flex-col">
+        {certificationData.map((cert) => (
+          <Card key={cert.title} className="glass-card flex flex-col transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
             <CardHeader>
               <div className="flex items-start space-x-4">
-                <Award className="h-8 w-8 text-accent flex-shrink-0 mt-1" />
+                 <div className="p-3 bg-gradient-to-br from-purple-500 to-orange-400 rounded-full">
+                  <Award className="h-8 w-8 text-white flex-shrink-0" />
+                </div>
                 <div>
                   <CardTitle className="font-headline text-xl">{cert.title}</CardTitle>
                   <p className="text-muted-foreground text-sm mt-1">
