@@ -1,3 +1,5 @@
+'use client';
+
 import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
