@@ -52,10 +52,10 @@ export default function Projects() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-        {projectsData.map((project) => {
+        {projectsData.map((project, index) => {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
           return (
-            <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+            <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 animate-float" style={{ animationDelay: `${index * 0.1}s` }}>
               <CardHeader className="p-0">
                 {projectImage && (
                   <Image
