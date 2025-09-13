@@ -29,6 +29,7 @@ export default function Experience() {
       </div>
 
       <div className="relative">
+        {/* The timeline line */}
         <div className="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-border hidden md:block" aria-hidden="true" />
 
         {experienceData.map((exp, index) => (
@@ -36,6 +37,7 @@ export default function Experience() {
             key={exp.company}
             className="relative mb-12 md:mb-20"
           >
+            {/* The timeline dot */}
             <div className="md:absolute top-5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-card hidden md:block"></div>
             <Card
               className={`glass-card md:w-[calc(50%-2.5rem)] transition-all duration-300 hover:shadow-2xl hover:border-primary/80 mx-auto ${
