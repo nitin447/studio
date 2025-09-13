@@ -45,9 +45,9 @@ export default function Contact() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="space-y-8">
-          <Card className="p-6 flex items-center glass-card">
-            <div className="p-3 bg-accent/20 rounded-full mr-4">
-              <Mail className="h-6 w-6 text-accent" />
+          <Card className="p-6 flex items-center glass-card transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
+            <div className="p-3 bg-gradient-to-br from-purple-500 to-orange-400 rounded-full mr-4">
+              <Mail className="h-6 w-6 text-white" />
             </div>
             <div>
               <h3 className="text-lg font-semibold">Email</h3>
@@ -56,9 +56,9 @@ export default function Contact() {
               </a>
             </div>
           </Card>
-          <Card className="p-6 flex items-center glass-card">
-            <div className="p-3 bg-accent/20 rounded-full mr-4">
-              <Phone className="h-6 w-6 text-accent" />
+          <Card className="p-6 flex items-center glass-card transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
+            <div className="p-3 bg-gradient-to-br from-teal-500 to-cyan-400 rounded-full mr-4">
+              <Phone className="h-6 w-6 text-white" />
             </div>
             <div>
               <h3 className="text-lg font-semibold">Phone</h3>
