@@ -1,0 +1,70 @@
+import { Award } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+
+const certificationData = [
+  {
+    title: 'Accenture North America Data Analytics and Visualization Job Simulation',
+    issuer: 'Forage',
+    date: 'January 2025',
+    url: '#',
+  },
+  {
+    title: 'Certification Course on Data Analytics',
+    issuer: 'Tutedude Pvt Ltd.',
+    date: 'N/A',
+    url: '#',
+  },
+  {
+    title: 'Intermediate MySQL',
+    issuer: 'HackerRank',
+    date: 'N/A',
+    url: '#',
+  },
+  {
+    title: 'Gen AI for Fraud Detection Analytics Course',
+    issuer: 'Coursera',
+    date: 'N/A',
+    url: '#',
+  },
+];
+
+export default function Certifications() {
+  return (
+    <div className="container mx-auto px-4">
+      <div className="text-center mb-12">
+        <h2 className="text-4xl font-headline font-bold text-primary sm:text-5xl">
+          Certifications & Achievements
+        </h2>
+        <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+          A testament to my commitment to continuous learning and growth.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {certificationData.map((cert) => (
+          <Card key={cert.title} className="flex flex-col">
+            <CardHeader>
+              <div className="flex items-start space-x-4">
+                <Award className="h-8 w-8 text-accent flex-shrink-0 mt-1" />
+                <div>
+                  <CardTitle className="font-headline text-xl">{cert.title}</CardTitle>
+                  <p className="text-muted-foreground text-sm mt-1">
+                    Issued by {cert.issuer} {cert.date !== 'N/A' && `· ${cert.date}`}
+                  </p>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="flex-grow flex items-end">
+              <Button variant="outline" asChild className="w-full mt-4">
+                <a href={cert.url} target="_blank" rel="noopener noreferrer">
+                  View Certificate
+                </a>
+              </Button>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

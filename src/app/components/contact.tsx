@@ -62,7 +62,7 @@ export default function Contact() {
             </div>
             <div>
               <h3 className="text-lg font-semibold">Phone</h3>
-              <p className="text-muted-foreground">8293058610</p>
+              <p className="text-muted-foreground">+91 8293058610</p>
             </div>
           </Card>
         </div>

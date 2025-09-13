@@ -11,7 +11,7 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center space-x-2 mb-4">
               <Code className="h-6 w-6 text-primary" />
               <span className="font-bold font-headline text-lg">
-                Nitin's Digital Canvas
+                Nitin Sharma
               </span>
             </Link>
             <p className="text-sm text-muted-foreground">

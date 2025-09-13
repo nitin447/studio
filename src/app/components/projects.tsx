@@ -15,25 +15,17 @@ import { Badge } from '@/components/ui/badge';
 const projectsData = [
   {
     id: 'project-1',
-    title: 'E-commerce Platform',
-    description: 'A full-featured e-commerce website with product listings, user authentication, and a shopping cart, built with the MERN stack.',
-    tags: ['React', 'Node.js', 'MongoDB', 'Express'],
+    title: 'Bike Dekho Analysis using Python EDA',
+    description: 'Conducted a detailed exploratory data analysis using python on bike-related customer data to identify key trends, customer preferences, and brand performances.',
+    tags: ['Python', 'EDA', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     githubUrl: 'https://github.com/nitin447',
     liveUrl: '#',
   },
   {
     id: 'project-2',
-    title: 'Interactive Data Dashboard',
-    description: 'A dynamic dashboard for visualizing complex datasets, featuring interactive charts and filters using D3.js and React.',
-    tags: ['React', 'D3.js', 'TypeScript', 'Tailwind CSS'],
-    githubUrl: 'https://github.com/nitin447',
-    liveUrl: '#',
-  },
-  {
-    id: 'project-3',
-    title: '3D Portfolio Website',
-    description: 'A personal portfolio showcasing projects and skills through an interactive 3D experience built with Three.js and Next.js.',
-    tags: ['Next.js', 'Three.js', 'GenAI', 'Shadcn/ui'],
+    title: "Uber's Dynamic Fare Optimization Engine",
+    description: 'An AI-powered pricing system that predicts ride fares using Neural Networks, optimizes prices through Reinforcement Learning, and explains decisions with SHAP.',
+    tags: ['Neural Networks', 'Reinforcement Learning', 'SHAP', 'Streamlit'],
     githubUrl: 'https://github.com/nitin447',
     liveUrl: '#',
   },
@@ -51,7 +43,7 @@ export default function Projects() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
         {projectsData.map((project) => {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
           return (

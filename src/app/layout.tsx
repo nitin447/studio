@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: "Nitin's Digital Canvas",
-  description: "The portfolio of Nitin Sharma, a full stack developer and creative technologist.",
+  title: "Nitin Sharma's Portfolio",
+  description: "The portfolio of Nitin Sharma, a data analyst and B.Tech Biotechnology Engineering student.",
 };
 
 export default function RootLayout({

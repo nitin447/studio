@@ -11,7 +11,7 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { name: 'About', href: '#about' },
   { name: 'Projects', href: '#projects' },
-  { name: 'Internships', href: '#internships' },
+  { name: 'Experience', href: '#experience' },
   { name: 'Certificates', href: '#certificates' },
   { name: 'Contact', href: '#contact' },
 ];
@@ -32,7 +32,7 @@ export default function Header() {
           <Link href="/" className="mr-6 flex items-center space-x-2">
             <Code className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline sm:inline-block">
-              Nitin's Digital Canvas
+              Nitin Sharma
             </span>
           </Link>
         </div>
@@ -74,7 +74,7 @@ export default function Header() {
                 <div className="flex items-center justify-between pb-6">
                    <Link href="/" className="flex items-center space-x-2">
                     <Code className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline">Nitin's Canvas</span>
+                    <span className="font-bold font-headline">Nitin Sharma</span>
                   </Link>
                   <Button variant="ghost" size="icon" onClick={() => setIsMobileMenuOpen(false)}>
                     <X className="h-5 w-5" />

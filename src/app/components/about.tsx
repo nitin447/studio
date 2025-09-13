@@ -3,11 +3,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-const skills = [
-  'React.js', 'Next.js', 'Node.js', 'Express.js', 'TypeScript', 
-  'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Three.js', 
-  'MongoDB', 'PostgreSQL', 'Git', 'Docker', 'Firebase'
+const technicalSkills = [
+  'Python', 'SQL', 'Java', 'C', 'Pandas', 'Numpy', 'Matplotlib', 
+  'Pytorch', 'Tensorflow', 'scikit-learn', 'Streamlit', 'Power BI', 
+  'Excel', 'PowerPoint', 'MySQL', 'PostgreSQL', 'PyCharm', 
+  'Jupyter Notebook', 'Visual Studio Code'
 ];
+
+const nonTechnicalSkills = ['Communication', 'Business Exposure', 'Time Management'];
 
 export default function About() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-me');
@@ -40,16 +43,26 @@ export default function About() {
         </div>
         <div className="md:col-span-2">
           <h3 className="text-2xl font-bold font-headline text-foreground mb-4">
-            Who is Nitin?
+            Objective
           </h3>
           <p className="text-muted-foreground mb-6 text-base leading-relaxed">
-            I'm a passionate and results-driven Full-Stack Developer with a knack for building beautiful, functional, and user-centric web applications. My journey in tech is fueled by a curiosity for new technologies and a desire to solve real-world problems. From crafting interactive front-end experiences with React and Three.js to designing robust back-end systems, I enjoy every aspect of the development lifecycle.
+            To apply my skills in data analysis, visualization, and statistical modeling to derive actionable insights, support data-driven decisions, and contribute to business growth, while enhancing my expertise in data science tools and techniques.
           </p>
           <h4 className="text-xl font-bold font-headline text-foreground mb-4">
-            My Skillset
+            Technical Skills
           </h4>
           <div className="flex flex-wrap gap-2">
-            {skills.map((skill) => (
+            {technicalSkills.map((skill) => (
+              <Badge key={skill} variant="secondary" className="text-sm px-3 py-1">
+                {skill}
+              </Badge>
+            ))}
+          </div>
+          <h4 className="text-xl font-bold font-headline text-foreground mt-6 mb-4">
+            Non-Technical Skills
+          </h4>
+          <div className="flex flex-wrap gap-2">
+            {nonTechnicalSkills.map((skill) => (
               <Badge key={skill} variant="secondary" className="text-sm px-3 py-1">
                 {skill}
               </Badge>

@@ -1,10 +1,10 @@
 import About from "@/app/components/about";
-import CertificateVerification from "@/app/components/certificate-verification";
+import Certifications from "@/app/components/certifications";
 import Contact from "@/app/components/contact";
 import Footer from "@/app/components/footer";
 import Header from "@/app/components/header";
 import Hero from "@/app/components/hero";
-import Internships from "@/app/components/internships";
+import Experience from "@/app/components/experience";
 import Projects from "@/app/components/projects";
 
 export default function Home() {
@@ -22,12 +22,12 @@ export default function Home() {
           <Projects />
         </section>
 
-        <section id="internships" className="py-16 sm:py-24">
-          <Internships />
+        <section id="experience" className="py-16 sm:py-24">
+          <Experience />
         </section>
         
         <section id="certificates" className="py-16 sm:py-24 bg-card">
-          <CertificateVerification />
+          <Certifications />
         </section>
         
         <section id="contact" className="py-16 sm:py-24">
