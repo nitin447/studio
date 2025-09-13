@@ -128,11 +128,11 @@ const ThreeScene = () => {
       
       nodes.forEach((node, i) => {
         const time = elapsedTime + i * 0.2;
-        (node.material as THREE.MeshStandardMaterial).emissiveIntensity = Math.sin(time * 2) * 0.2 + 0.5;
-        node.scale.setScalar(Math.sin(time * 3) * 0.1 + 0.9);
+        (node.material as THREE.MeshStandardMaterial).emissiveIntensity = Math.sin(time * 2) * 0.3 + 0.6;
+        node.scale.setScalar(Math.sin(time * 1.5) * 0.15 + 0.9);
         
         const initialPos = nodeInitialPositions[i];
-        const movementFactor = Math.sin(time * 0.5) * 1;
+        const movementFactor = Math.sin(time * 0.5) * 2.5;
         node.position.x = initialPos.x + movementFactor * Math.cos(i);
         node.position.y = initialPos.y + movementFactor * Math.sin(i);
       });
@@ -157,7 +157,7 @@ const ThreeScene = () => {
             posAttr.needsUpdate = true;
         }
 
-        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.15;
+        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime * 0.5 + (startNode?.id ?? 0)) + 1) / 2 * 0.25;
       });
       
       pointLight.position.x = Math.sin(elapsedTime * 0.5) * 20;
@@ -168,20 +168,25 @@ const ThreeScene = () => {
       pointLight2.position.y = Math.sin(elapsedTime * 0.4) * 25;
       pointLight2.position.z = Math.sin(elapsedTime * 0.3) * 25;
 
-      target.x = (mouse.x * 0.0005);
-      target.y = (mouse.y * 0.0005);
+      target.x = (mouse.x * 0.001);
+      target.y = (mouse.y * 0.001);
       
-      const currentQuaternion = camera.quaternion.clone();
-      camera.position.x += 0.05 * (target.x - camera.position.x);
-      camera.position.y += 0.05 * (target.y - camera.position.y);
-      camera.lookAt(scene.position);
-      const targetQuaternion = camera.quaternion.clone();
+      const currentQuaternion = new THREE.Quaternion().copy(camera.quaternion);
       
-      camera.quaternion.copy(currentQuaternion);
-      camera.quaternion.slerp(targetQuaternion, 0.05);
+      const targetPos = new THREE.Vector3();
+      targetPos.x += 0.05 * (target.x - targetPos.x);
+      targetPos.y += 0.05 * (target.y - targetPos.y);
+      camera.position.lerp(targetPos, 0.02);
+      
+      const targetLookAt = new THREE.Vector3(0,0,0);
+      const targetCamera = new THREE.PerspectiveCamera();
+      targetCamera.position.copy(camera.position);
+      targetCamera.lookAt(targetLookAt);
+      
+      camera.quaternion.slerp(targetCamera.quaternion, 0.03);
 
-      particles.rotation.y = elapsedTime * 0.005;
-      particles.rotation.x = elapsedTime * 0.002;
+      particles.rotation.y = elapsedTime * 0.008;
+      particles.rotation.x = elapsedTime * 0.003;
 
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
