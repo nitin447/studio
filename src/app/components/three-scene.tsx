@@ -25,12 +25,12 @@ const ThreeScene = () => {
     // Objects
     const geometry = new THREE.IcosahedronGeometry(1, 0);
     const material = new THREE.MeshStandardMaterial({
-      color: 0x3F51B5, // Primary color
+      color: 0x3b82f6, // Primary color
       metalness: 0.3,
       roughness: 0.6,
     });
     const wireframeMaterial = new THREE.MeshBasicMaterial({
-      color: 0xFF9800, // Accent color
+      color: 0x3b82f6, // Accent color
       wireframe: true,
       transparent: true,
       opacity: 0.3
