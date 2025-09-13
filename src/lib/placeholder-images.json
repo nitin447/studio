@@ -17,12 +17,6 @@
       "description": "A professional photo of Nitin Sharma.",
       "imageUrl": "https://picsum.photos/seed/nitin/300/300",
       "imageHint": "professional portrait"
-    },
-    {
-      "id": "project-3",
-      "description": "A placeholder for the third project.",
-      "imageUrl": "https://picsum.photos/seed/p3/600/400",
-      "imageHint": "data visualization"
     }
   ]
 }

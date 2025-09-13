@@ -29,14 +29,6 @@ const projectsData = [
     githubUrl: 'https://github.com/nitin447/Uber_Dynamic_Fare_Optimization_Engine',
     liveUrl: 'https://uberdynamicfareoptimizationengine-mdskrzc6pnaqtqgry4pqh5.streamlit.app/',
   },
-  {
-    id: 'project-3',
-    title: 'Data Visualization Dashboard',
-    description: 'A comprehensive data visualization dashboard showcasing sales analytics and performance metrics, built with modern data science tools.',
-    tags: ['Power BI', 'SQL', 'Data Visualization', 'Matplotlib'],
-    githubUrl: 'https://github.com/nitin447',
-    liveUrl: '#',
-  },
 ];
 
 export default function Projects() {
