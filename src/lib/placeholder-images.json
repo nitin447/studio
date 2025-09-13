@@ -15,13 +15,13 @@
     {
       "id": "about-me",
       "description": "A professional photo of Nitin Sharma.",
-      "imageUrl": "https://firebasestudio.googleapis.com/v0/b/firebase-studio-users.appspot.com/o/user-project%2FRlZ34YkMRYyB65Mh94jI%2Fuploads%2F2024-07-31T09-24-34.502Z-profile.jpeg?alt=media&token=480ac062-9720-4e55-8664-9669bf439e6a",
+      "imageUrl": "https://picsum.photos/seed/profile/300/300",
       "imageHint": "professional portrait"
     },
     {
       "id": "project-3",
       "description": "A placeholder for the third project.",
-      "imageUrl": "https://firebasestudio.googleapis.com/v0/b/firebase-studio-users.appspot.com/o/user-project%2FRlZ34YkMRYyB65Mh94jI%2Fuploads%2F2024-07-31T10-44-55.850Z-project-3.jpeg?alt=media&token=86623528-9c6a-4ac9-826c-37299a9b7086",
+      "imageUrl": "https://picsum.photos/seed/p3/600/400",
       "imageHint": "data visualization"
     }
   ]
