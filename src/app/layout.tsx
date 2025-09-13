@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
+import ThreeSceneWrapper from '@/app/components/three-scene-wrapper';
 
 export const metadata: Metadata = {
   title: "Nitin Sharma's Portfolio",
@@ -22,8 +23,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
       <body className={cn("font-body antialiased")}>
-        <div className="stars"></div>
-        <div className="twinkling"></div>
+        <ThreeSceneWrapper />
         <div className="relative z-10">
           {children}
         </div>
