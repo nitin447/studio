@@ -29,7 +29,7 @@ export default function Experience() {
       </div>
 
       <div className="relative">
-        <div className="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-border hidden md:block" />
+        <div className="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-border hidden md:block" aria-hidden="true" />
 
         {experienceData.map((exp, index) => (
           <div
@@ -38,11 +38,13 @@ export default function Experience() {
           >
             <div className="md:absolute top-5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-card hidden md:block"></div>
             <Card
-              className={`glass-card md:w-[calc(50%-2.5rem)] transition-all duration-300 hover:shadow-2xl mx-auto`}
+              className={`glass-card md:w-[calc(50%-2.5rem)] transition-all duration-300 hover:shadow-2xl hover:border-primary/80 mx-auto ${
+                index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'
+              }`}
             >
               <CardHeader>
                 <CardTitle className="font-headline text-xl">{exp.role}</CardTitle>
-                <div className="flex items-center space-x-4 text-sm text-muted-foreground pt-1">
+                <div className="flex flex-col sm:flex-row sm:items-center space-y-2 sm:space-y-0 sm:space-x-4 text-sm text-muted-foreground pt-1">
                   <div className="flex items-center">
                     <Building className="mr-2 h-4 w-4" />
                     <span>{exp.company}</span>
