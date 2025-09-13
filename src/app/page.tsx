@@ -15,25 +15,27 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         
-        <section id="about" className="py-16 sm:py-24 glass-card m-4 sm:m-8 rounded-2xl">
-          <About />
-        </section>
+        <div className="space-y-16 sm:space-y-24 my-16 sm:my-24">
+          <section id="about">
+            <About />
+          </section>
 
-        <section id="projects" className="py-16 sm:py-24 glass-card m-4 sm:m-8 rounded-2xl">
-          <Projects />
-        </section>
+          <section id="projects">
+            <Projects />
+          </section>
 
-        <section id="experience" className="py-16 sm:py-24 glass-card m-4 sm:m-8 rounded-2xl">
-          <Experience />
-        </section>
-        
-        <section id="certificates" className="py-16 sm:py-24 glass-card m-4 sm:m-8 rounded-2xl">
-          <Certifications />
-        </section>
-        
-        <section id="contact" className="py-16 sm:py-24 glass-card m-4 sm:m-8 rounded-2xl">
-          <Contact />
-        </section>
+          <section id="experience">
+            <Experience />
+          </section>
+          
+          <section id="certificates">
+            <Certifications />
+          </section>
+          
+          <section id="contact">
+            <Contact />
+          </section>
+        </div>
       </main>
       <Footer />
     </div>
