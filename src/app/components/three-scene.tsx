@@ -25,12 +25,12 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x3F51B5, // Primary color
+      color: 0x673AB7, // Primary color for light theme
       metalness: 0.6,
       roughness: 0.2,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0xFF9800, // Accent
+      color: 0xE91E63, // Accent for light theme
       transparent: true,
       opacity: 0.3,
     });
@@ -78,7 +78,7 @@ const ThreeScene = () => {
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     const particlesMaterial = new THREE.PointsMaterial({
         size: 0.05,
-        color: 0xffffff,
+        color: 0x333333,
         transparent: true,
         opacity: 0.5,
         blending: THREE.AdditiveBlending,
@@ -86,14 +86,14 @@ const ThreeScene = () => {
     const particles = new THREE.Points(particlesGeometry, particlesMaterial);
     scene.add(particles);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x3F51B5, 3, 100);
+    const pointLight = new THREE.PointLight(0x673AB7, 3, 100);
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
     directionalLight.position.set(1, 1, 1);
     scene.add(directionalLight);
 
@@ -133,15 +133,12 @@ const ThreeScene = () => {
       
       connectionLines.forEach(line => {
         const positions = (line.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
-        const startNodeIndex = nodes.findIndex(n => n.position.x === positions[0] && n.position.y === positions[1] && n.position.z === positions[2]);
-
-        const i = startNodeIndex > -1 ? startNodeIndex : 0;
         
-        const startPoint = new THREE.Vector3(positions[0], positions[1], positions[2]);
-        const endPoint = new THREE.Vector3(positions[3], positions[4], positions[5]);
+        const startPointVec = new THREE.Vector3(positions[0], positions[1], positions[2]);
+        const endPointVec = new THREE.Vector3(positions[3], positions[4], positions[5]);
 
-        const startNode = nodes.find(n => n.position.distanceTo(startPoint) < 0.1);
-        const endNode = nodes.find(n => n.position.distanceTo(endPoint) < 0.1);
+        const startNode = nodes.find(n => n.position.equals(startPointVec));
+        const endNode = nodes.find(n => n.position.equals(endPointVec));
 
         if (startNode && endNode) {
             const posAttr = line.geometry.attributes.position as THREE.BufferAttribute;
@@ -150,7 +147,7 @@ const ThreeScene = () => {
             posAttr.needsUpdate = true;
         }
 
-        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + i) + 1) / 2 * 0.2;
+        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.2;
       });
       
       pointLight.position.x = Math.sin(elapsedTime * 0.5) * 10;

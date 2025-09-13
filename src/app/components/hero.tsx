@@ -17,15 +17,15 @@ const Hero = () => {
   return (
     <section id="hero" className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden">
       <ThreeScene />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-transparent to-transparent">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-background/50 to-transparent">
         <div className="relative z-10 px-4">
           <h1 className="text-5xl font-black tracking-tight font-headline sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-primary-foreground">
             Nitin Sharma
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg text-gray-200 sm:text-xl md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-accent">
+          <p className="mt-4 max-w-3xl mx-auto text-lg text-muted-foreground sm:text-xl md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-accent">
             Data Analyst | ML Engineer
           </p>
-           <p className="mt-2 max-w-2xl mx-auto text-md text-gray-400 sm:text-lg">
+           <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg">
             B.Tech Student at NIT Durgapur
           </p>
           <div className="mt-8 flex justify-center gap-4">
@@ -39,7 +39,7 @@ const Hero = () => {
             <Button 
               size="lg" 
               variant="outline" 
-              className="text-white border-white hover:bg-white hover:text-primary"
+              className="text-foreground border-foreground hover:bg-foreground hover:text-background"
               onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
             >
               View My Work
@@ -48,7 +48,7 @@ const Hero = () => {
         </div>
       </div>
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
-          <Button variant="ghost" size="icon" className="text-white animate-bounce" onClick={handleScrollDown}>
+          <Button variant="ghost" size="icon" className="text-foreground animate-bounce" onClick={handleScrollDown}>
             <ArrowDown className="h-6 w-6" />
           </Button>
       </div>
