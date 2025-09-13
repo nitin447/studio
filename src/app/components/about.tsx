@@ -46,7 +46,7 @@ export default function About() {
             Objective
           </h3>
           <p className="text-muted-foreground mb-6 text-base leading-relaxed">
-            To apply my skills in data analysis, visualization, and statistical modeling to derive actionable insights, support data-driven decisions, and contribute to business growth, while enhancing my expertise in data science tools and techniques.
+            As a driven and analytical data science enthusiast, I aim to leverage my expertise in data analysis, statistical modeling, and machine learning to architect innovative, data-centric solutions. My goal is to transform complex datasets into actionable intelligence that not only drives strategic business decisions but also fuels significant growth and efficiency. I am passionate about continuous learning and contributing to challenging projects where I can make a tangible impact.
           </p>
           <h4 className="text-xl font-bold font-headline text-foreground mb-4">
             Technical Skills
