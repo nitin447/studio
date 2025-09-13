@@ -79,10 +79,12 @@ export default function Contact() {
             </div>
             <div>
               <h3 className="text-lg font-semibold">Phone</h3>
-              <div className="flex items-center space-x-2">
-                <p className="text-muted-foreground">+91 8293058610</p>
-                <WhatsAppIcon className="h-5 w-5 text-green-500" />
-              </div>
+              <a href="https://wa.me/918293058610" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition">
+                <div className="flex items-center space-x-2">
+                  <p>+91 8293058610</p>
+                  <WhatsAppIcon className="h-5 w-5 text-green-500" />
+                </div>
+              </a>
             </div>
           </Card>
           <Card className="p-6 flex items-center glass-card transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
