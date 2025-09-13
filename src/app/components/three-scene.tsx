@@ -25,14 +25,14 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x8888ff, // accent color
+      color: 0x9333ea, // accent color - deeper purple
       metalness: 0.6,
       roughness: 0.2,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0xbb86fc, // primary color
+      color: 0x60a5fa, // primary color - deeper blue
       transparent: true,
-      opacity: 0.3,
+      opacity: 0.4,
     });
     
     const nodeInitialPositions: THREE.Vector3[] = [];
@@ -89,7 +89,7 @@ const ThreeScene = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x8888ff, 3, 100);
+    const pointLight = new THREE.PointLight(0x9333ea, 5, 100);
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
@@ -151,7 +151,7 @@ const ThreeScene = () => {
             posAttr.needsUpdate = true;
         }
 
-        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.2;
+        (line.material as THREE.LineBasicMaterial).opacity = 0.2 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.2;
       });
       
       pointLight.position.x = Math.sin(elapsedTime * 0.5) * 10;
