@@ -25,12 +25,12 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x6e9ecf, // Primary color
+      color: 0x8888ff, // accent color
       metalness: 0.6,
       roughness: 0.2,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0xf4b860, // Accent color
+      color: 0xbb86fc, // primary color
       transparent: true,
       opacity: 0.3,
     });
@@ -78,7 +78,7 @@ const ThreeScene = () => {
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     const particlesMaterial = new THREE.PointsMaterial({
         size: 0.05,
-        color: 0x4a4a4a,
+        color: 0xaaaaaa,
         transparent: true,
         opacity: 0.5,
         blending: THREE.AdditiveBlending,
@@ -89,7 +89,7 @@ const ThreeScene = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x6e9ecf, 3, 100);
+    const pointLight = new THREE.PointLight(0x8888ff, 3, 100);
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
