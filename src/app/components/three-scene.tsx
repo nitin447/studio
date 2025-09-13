@@ -25,14 +25,16 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x9333ea, // accent color - deeper purple
-      metalness: 0.6,
-      roughness: 0.2,
+      color: 0xffffff, // White stars
+      emissive: 0xffeeaa,
+      emissiveIntensity: 0.5,
+      metalness: 0.2,
+      roughness: 0.8,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0x60a5fa, // primary color - deeper blue
+      color: 0x4a4a8a, // Faint constellation lines
       transparent: true,
-      opacity: 0.4,
+      opacity: 0.2,
     });
     
     const nodeInitialPositions: THREE.Vector3[] = [];
@@ -73,27 +75,30 @@ const ThreeScene = () => {
     const particlesCnt = 7000;
     const posArray = new Float32Array(particlesCnt * 3);
     for (let i = 0; i < particlesCnt * 3; i++) {
-        posArray[i] = (Math.random() - 0.5) * 100;
+        posArray[i] = (Math.random() - 0.5) * 200; // Spread particles further
     }
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     const particlesMaterial = new THREE.PointsMaterial({
-        size: 0.05,
-        color: 0xaaaaaa,
+        size: 0.08,
+        color: 0xffffff,
         transparent: true,
-        opacity: 0.5,
+        opacity: 0.6,
         blending: THREE.AdditiveBlending,
     });
     const particles = new THREE.Points(particlesGeometry, particlesMaterial);
     scene.add(particles);
 
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
+    const ambientLight = new THREE.AmbientLight(0x4040ff, 0.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x9333ea, 5, 100);
+    const pointLight = new THREE.PointLight(0xff00ff, 2, 150); // Magenta nebula light
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
+    
+    const pointLight2 = new THREE.PointLight(0x00ffff, 2, 150); // Cyan nebula light
+    scene.add(pointLight2);
 
-    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.2);
     directionalLight.position.set(1, 1, 1);
     scene.add(directionalLight);
 
@@ -118,15 +123,16 @@ const ThreeScene = () => {
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
       
-      nodeGroup.rotation.y = elapsedTime * 0.05;
-      connections.rotation.y = elapsedTime * 0.05;
+      nodeGroup.rotation.y = elapsedTime * 0.03;
+      connections.rotation.y = elapsedTime * 0.03;
       
       nodes.forEach((node, i) => {
         const time = elapsedTime + i * 0.2;
-        node.scale.setScalar(Math.sin(time) * 0.2 + 0.8);
+        (node.material as THREE.MeshStandardMaterial).emissiveIntensity = Math.sin(time * 2) * 0.2 + 0.5;
+        node.scale.setScalar(Math.sin(time * 3) * 0.1 + 0.9);
         
         const initialPos = nodeInitialPositions[i];
-        const movementFactor = Math.sin(time * 0.5) * 2;
+        const movementFactor = Math.sin(time * 0.5) * 1;
         node.position.x = initialPos.x + movementFactor * Math.cos(i);
         node.position.y = initialPos.y + movementFactor * Math.sin(i);
       });
@@ -151,12 +157,16 @@ const ThreeScene = () => {
             posAttr.needsUpdate = true;
         }
 
-        (line.material as THREE.LineBasicMaterial).opacity = 0.2 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.2;
+        (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + (startNode?.id ?? 0)) + 1) / 2 * 0.15;
       });
       
-      pointLight.position.x = Math.sin(elapsedTime * 0.5) * 10;
-      pointLight.position.y = Math.cos(elapsedTime * 0.3) * 10;
-      pointLight.position.z = Math.cos(elapsedTime * 0.4) * 10;
+      pointLight.position.x = Math.sin(elapsedTime * 0.5) * 20;
+      pointLight.position.y = Math.cos(elapsedTime * 0.3) * 20;
+      pointLight.position.z = Math.cos(elapsedTime * 0.4) * 20;
+      
+      pointLight2.position.x = Math.cos(elapsedTime * 0.2) * 25;
+      pointLight2.position.y = Math.sin(elapsedTime * 0.4) * 25;
+      pointLight2.position.z = Math.sin(elapsedTime * 0.3) * 25;
 
       target.x = (mouse.x * 0.0005);
       target.y = (mouse.y * 0.0005);
@@ -170,8 +180,8 @@ const ThreeScene = () => {
       camera.quaternion.copy(currentQuaternion);
       camera.quaternion.slerp(targetQuaternion, 0.05);
 
-      particles.rotation.y = elapsedTime * 0.01;
-      particles.rotation.x = elapsedTime * 0.005;
+      particles.rotation.y = elapsedTime * 0.005;
+      particles.rotation.x = elapsedTime * 0.002;
 
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
