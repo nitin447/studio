@@ -66,12 +66,12 @@
     @apply bg-background text-foreground;
     background-color: #020024;
     background-image: 
-      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #00d4ff 100%);
+      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #000000 100%);
   }
   .dark body {
     background-color: #020024;
     background-image: 
-      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #00d4ff 100%);
+      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #000000 100%);
   }
 
   .glass-card {
