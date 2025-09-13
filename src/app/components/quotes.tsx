@@ -30,6 +30,10 @@ const quotes = [
     quote: 'Data is the new oil.',
     author: 'Clive Humby',
   },
+  {
+    quote: 'The world is one big data problem.',
+    author: 'Andrew McAfee',
+  }
 ];
 
 export default function Quotes() {
@@ -44,7 +48,7 @@ export default function Quotes() {
             Words of Wisdom
             </h2>
             <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
-            A few quotes that inspire my work in Data and Analytics.
+            A few quotes that inspire my work in Data, Analytics and Machine Learning.
             </p>
       </div>
       <Carousel
@@ -59,7 +63,7 @@ export default function Quotes() {
               <div className="p-1">
                 <Card className="glass-card">
                   <CardContent className="flex flex-col items-center justify-center p-6 text-center min-h-[250px]">
-                    <Quote className="w-12 h-12 text-primary mb-4" />
+                    <Quote className="w-12 h-12 text-primary mb-4 transition-transform duration-500 ease-in-out transform group-hover:scale-110" />
                     <p className="text-xl md:text-2xl font-medium text-foreground mb-4">
                       "{item.quote}"
                     </p>
