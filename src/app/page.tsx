@@ -11,27 +11,27 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
+      <main>
         <Hero />
         
-        <div className="space-y-24 sm:space-y-32 my-24 sm:my-32">
-          <section id="about">
+        <div className="container mx-auto px-4 my-24 sm:my-32 space-y-24 sm:space-y-32">
+          <section id="about" className="glass-card p-8 rounded-xl">
             <About />
           </section>
 
-          <section id="projects">
+          <section id="projects" className="glass-card p-8 rounded-xl">
             <Projects />
           </section>
 
-          <section id="experience">
+          <section id="experience" className="glass-card p-8 rounded-xl">
             <Experience />
           </section>
           
-          <section id="certificates">
+          <section id="certificates" className="glass-card p-8 rounded-xl">
             <Certifications />
           </section>
           
-          <section id="contact">
+          <section id="contact" className="glass-card p-8 rounded-xl">
             <Contact />
           </section>
         </div>
