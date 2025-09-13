@@ -31,8 +31,8 @@ const projectsData = [
   },
   {
     id: 'project-3',
-    title: 'Breast Cancer Predictor (Hybrid ML + Explainable AI)',
-    description: 'A Hybrid Breast Cancer Predictor Tool that combines the power of Neural Networks with a Rule-based Explainable AI system to predict whether a tumor is malignant or benign.',
+    title: 'Breast cancer Predictor using Neural networks',
+    description: 'A tool that uses a Neural Network to predict whether a breast cancer tumor is malignant or benign based on provided data.',
     tags: ['Python', 'Streamlit', 'scikit-learn', 'Explainable AI', 'Neural Networks', 'Pandas'],
     githubUrl: 'https://github.com/nitin447/Breast-Cancer-Prediction-Using-Neural-Networks-.git',
     liveUrl: 'https://nlyldpisrjvcxmvkhv837n.streamlit.app/',
