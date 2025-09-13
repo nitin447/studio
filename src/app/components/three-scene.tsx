@@ -23,46 +23,65 @@ const ThreeScene = () => {
     mountRef.current.appendChild(renderer.domElement);
 
     // Objects
-    const geometry = new THREE.IcosahedronGeometry(1, 0);
+    const geometry = new THREE.TorusKnotGeometry(0.8, 0.25, 200, 16);
     const material = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6, // Primary color
-      metalness: 0.3,
-      roughness: 0.6,
+      color: 0x4f46e5, // Primary color from dark theme
+      metalness: 0.5,
+      roughness: 0.4,
     });
     const wireframeMaterial = new THREE.MeshBasicMaterial({
-      color: 0x3b82f6, // Accent color
+      color: 0x818cf8, // A lighter shade for the wireframe
       wireframe: true,
       transparent: true,
-      opacity: 0.3
+      opacity: 0.1
     });
 
     const mesh = new THREE.Mesh(geometry, material);
     const wireframe = new THREE.Mesh(geometry, wireframeMaterial);
-    wireframe.scale.set(1.01, 1.01, 1.01);
+    wireframe.scale.set(1.001, 1.001, 1.001);
     mesh.add(wireframe);
     scene.add(mesh);
     
+    // Secondary orbiting object
+    const torusGeometry = new THREE.TorusGeometry(0.2, 0.08, 16, 100);
+    const torusMaterial = new THREE.MeshStandardMaterial({
+      color: 0xef4444, // Accent color
+      metalness: 0.3,
+      roughness: 0.5
+    });
+    const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+    scene.add(torus);
+
+
     const particlesGeometry = new THREE.BufferGeometry();
-    const particlesCnt = 5000;
+    const particlesCnt = 7000;
     const posArray = new Float32Array(particlesCnt * 3);
     for (let i = 0; i < particlesCnt * 3; i++) {
-        posArray[i] = (Math.random() - 0.5) * 10;
+        posArray[i] = (Math.random() - 0.5) * 15;
     }
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     const particlesMaterial = new THREE.PointsMaterial({
-        size: 0.005,
-        color: 0xffffff
+        size: 0.006,
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.7,
+        blending: THREE.AdditiveBlending,
     });
     const particles = new THREE.Points(particlesGeometry, particlesMaterial);
     scene.add(particles);
 
     // Lights
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0xffffff, 1);
+    const pointLight = new THREE.PointLight(0xffffff, 1.5);
     pointLight.position.set(2, 3, 4);
     scene.add(pointLight);
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
+    directionalLight.position.set(-5, -5, -5);
+    scene.add(directionalLight);
+
 
     // Handle Resize
     const handleResize = () => {
@@ -74,9 +93,12 @@ const ThreeScene = () => {
 
     // Mouse movement
     const mouse = new THREE.Vector2();
+    const target = new THREE.Vector2();
+    const windowHalf = new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2);
+
     const handleMouseMove = (event: MouseEvent) => {
-        mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
-        mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+        mouse.x = (event.clientX - windowHalf.x);
+        mouse.y = (event.clientY - windowHalf.y);
     };
     window.addEventListener('mousemove', handleMouseMove);
 
@@ -86,13 +108,23 @@ const ThreeScene = () => {
       const elapsedTime = clock.getElapsedTime();
       
       mesh.rotation.x = elapsedTime * 0.1;
-      mesh.rotation.y = elapsedTime * 0.1;
+      mesh.rotation.y = elapsedTime * 0.15;
+      mesh.rotation.z = elapsedTime * 0.05;
 
-      camera.position.x += (mouse.x * 0.5 - camera.position.x) * 0.05;
-      camera.position.y += (mouse.y * 0.5 - camera.position.y) * 0.05;
-      camera.lookAt(scene.position);
+      // Orbiting torus animation
+      torus.position.x = Math.cos(elapsedTime * 0.5) * 2;
+      torus.position.y = Math.sin(elapsedTime * 0.5) * 2;
+      torus.rotation.x = elapsedTime * 0.4;
+      torus.rotation.y = elapsedTime * 0.3;
 
-      particles.rotation.y = elapsedTime * 0.02;
+      target.x = (mouse.x * 0.001);
+      target.y = (mouse.y * 0.001);
+
+      camera.rotation.x += 0.05 * (target.y - camera.rotation.x);
+      camera.rotation.y += 0.05 * (target.x - camera.rotation.y);
+
+      particles.rotation.y = elapsedTime * 0.01;
+      particles.rotation.x = elapsedTime * 0.005;
 
       renderer.render(scene, camera);
       requestAnimationFrame(animate);
@@ -110,6 +142,10 @@ const ThreeScene = () => {
       geometry.dispose();
       material.dispose();
       wireframeMaterial.dispose();
+      torusGeometry.dispose();
+      torusMaterial.dispose();
+      particlesGeometry.dispose();
+      particlesMaterial.dispose();
     };
   }, []);
 
