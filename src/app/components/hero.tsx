@@ -17,12 +17,12 @@ const Hero = () => {
   return (
     <section id="hero" className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden">
       <ThreeScene />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-background/30 to-transparent">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-transparent to-transparent">
         <div className="relative z-10 px-4">
           <h1 className="text-5xl font-black tracking-tight font-headline sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-br from-primary via-accent to-primary-foreground">
             Nitin Sharma
           </h1>
-          <p className="mt-4 max-w-3xl mx-auto text-lg text-gray-200 sm:text-xl md:text-2xl">
+          <p className="mt-4 max-w-3xl mx-auto text-lg text-gray-200 sm:text-xl md:text-2xl font-semibold bg-clip-text text-transparent bg-gradient-to-r from-accent via-primary to-accent">
             Data Analyst | ML Engineer
           </p>
            <p className="mt-2 max-w-2xl mx-auto text-md text-gray-400 sm:text-lg">
