@@ -43,7 +43,7 @@ export default function Certifications() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {certificationData.map((cert, index) => (
-          <Card key={cert.title} className="glass-card flex flex-col animate-float" style={{ animationDelay: `${index * 0.15}s` }}>
+          <Card key={cert.title} className="glass-card flex flex-col">
             <CardHeader>
               <div className="flex items-start space-x-4">
                 <Award className="h-8 w-8 text-accent flex-shrink-0 mt-1" />
