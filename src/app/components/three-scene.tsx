@@ -20,7 +20,8 @@ const ThreeScene = () => {
     mountRef.current.appendChild(renderer.domElement);
 
     const nodeCount = 50;
-    const nodes = new THREE.Group();
+    const nodes: THREE.Mesh[] = [];
+    const nodeGroup = new THREE.Group();
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
@@ -34,7 +35,7 @@ const ThreeScene = () => {
       opacity: 0.3,
     });
     
-    const nodePositions: THREE.Vector3[] = [];
+    const nodeInitialPositions: THREE.Vector3[] = [];
 
     for (let i = 0; i < nodeCount; i++) {
       const node = new THREE.Mesh(nodeGeometry, nodeMaterial);
@@ -45,22 +46,25 @@ const ThreeScene = () => {
       const y = 30 * Math.sin(theta) * Math.sin(phi);
       const z = 30 * Math.cos(phi);
 
-      node.position.set(x, y, z);
-      nodes.add(node);
-      nodePositions.push(node.position);
+      const position = new THREE.Vector3(x, y, z);
+      node.position.copy(position);
+      nodeInitialPositions.push(position.clone());
+      nodes.push(node);
+      nodeGroup.add(node);
     }
-    scene.add(nodes);
+    scene.add(nodeGroup);
 
-    for (let i = 0; i < nodePositions.length; i++) {
-      for (let j = i + 1; j < nodePositions.length; j++) {
-        const distance = nodePositions[i].distanceTo(nodePositions[j]);
-        if (distance < 15) {
-          const geometry = new THREE.BufferGeometry().setFromPoints([nodePositions[i], nodePositions[j]]);
-          const line = new THREE.Line(geometry, connectionMaterial);
-          connections.add(line);
-        }
-      }
-    }
+    nodes.forEach((node, i) => {
+        nodes.forEach((otherNode, j) => {
+            if (i >= j) return;
+            const distance = node.position.distanceTo(otherNode.position);
+            if (distance < 15) {
+                const geometry = new THREE.BufferGeometry().setFromPoints([node.position, otherNode.position]);
+                const line = new THREE.Line(geometry, connectionMaterial.clone());
+                connections.add(line);
+            }
+        });
+    });
     scene.add(connections);
     
     const particlesGeometry = new THREE.BufferGeometry();
@@ -112,12 +116,42 @@ const ThreeScene = () => {
     const animate = () => {
       const elapsedTime = clock.getElapsedTime();
       
-      nodes.rotation.y = elapsedTime * 0.05;
+      nodeGroup.rotation.y = elapsedTime * 0.05;
       connections.rotation.y = elapsedTime * 0.05;
       
-      nodes.children.forEach((node, i) => {
+      nodes.forEach((node, i) => {
         const time = elapsedTime + i * 0.2;
         node.scale.setScalar(Math.sin(time) * 0.2 + 0.8);
+        
+        // Add individual movement
+        const initialPos = nodeInitialPositions[i];
+        const movementFactor = Math.sin(time * 0.5) * 2;
+        node.position.x = initialPos.x + movementFactor * Math.cos(i);
+        node.position.y = initialPos.y + movementFactor * Math.sin(i);
+      });
+      
+      // Update connections
+      let connectionIndex = 0;
+      nodes.forEach((node, i) => {
+          nodes.forEach((otherNode, j) => {
+              if (i >= j) return;
+              const distance = node.position.distanceTo(otherNode.position);
+              if (distance < 15) {
+                const line = connections.children[connectionIndex] as THREE.Line;
+                if(line) {
+                  const positions = (line.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
+                  positions[0] = node.position.x;
+                  positions[1] = node.position.y;
+                  positions[2] = node.position.z;
+                  positions[3] = otherNode.position.x;
+                  positions[4] = otherNode.position.y;
+                  positions[5] = otherNode.position.z;
+                  line.geometry.attributes.position.needsUpdate = true;
+                  (line.material as THREE.LineBasicMaterial).opacity = 0.1 + (Math.sin(elapsedTime + i) + 1) / 2 * 0.2;
+                }
+                connectionIndex++;
+              }
+          });
       });
       
       pointLight.position.x = Math.sin(elapsedTime * 0.5) * 10;
@@ -127,9 +161,12 @@ const ThreeScene = () => {
       target.x = (mouse.x * 0.0005);
       target.y = (mouse.y * 0.0005);
 
+      const currentRotation = new THREE.Euler().copy(camera.rotation);
       camera.position.x += 0.05 * (target.x - camera.position.x);
       camera.position.y += 0.05 * (target.y - camera.position.y);
       camera.lookAt(scene.position);
+      camera.rotation.slerp(currentRotation, 0.95);
+
 
       particles.rotation.y = elapsedTime * 0.01;
       particles.rotation.x = elapsedTime * 0.005;
@@ -149,6 +186,7 @@ const ThreeScene = () => {
       nodeGeometry.dispose();
       nodeMaterial.dispose();
       connectionMaterial.dispose();
+      connections.children.forEach(child => (child as THREE.Line).geometry.dispose());
       particlesGeometry.dispose();
       particlesMaterial.dispose();
     };
