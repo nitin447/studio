@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Github, Linkedin, Code } from 'lucide-react';
+import { Github, Linkedin, Code, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Footer() {
@@ -39,6 +39,11 @@ export default function Footer() {
               <Button variant="ghost" size="icon" asChild>
                 <a href="https://www.linkedin.com/in/nitin-sharma-2b950a297" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <Linkedin className="h-5 w-5 text-muted-foreground hover:text-primary" />
+                </a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild>
+                <a href="https://www.instagram.com/nitin_sharma8293?utm_source=qr&igsh=MTF4cmlwdDQyZGpxZA==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                  <Instagram className="h-5 w-5 text-muted-foreground hover:text-primary" />
                 </a>
               </Button>
             </div>
