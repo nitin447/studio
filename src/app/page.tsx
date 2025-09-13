@@ -7,6 +7,7 @@ import Hero from "@/app/components/hero";
 import Experience from "@/app/components/experience";
 import Projects from "@/app/components/projects";
 import AnimateOnScroll from "@/app/components/animate-on-scroll";
+import Quotes from "@/app/components/quotes";
 
 export default function Home() {
   return (
@@ -22,6 +23,15 @@ export default function Home() {
           >
             <section id="about" className="glass-card p-8 rounded-xl">
               <About />
+            </section>
+          </AnimateOnScroll>
+          
+          <AnimateOnScroll
+            animationClassName="animate-fade-in-up"
+            hiddenClassName="opacity-0 translate-y-10"
+          >
+            <section id="quotes" className="glass-card p-8 rounded-xl">
+              <Quotes />
             </section>
           </AnimateOnScroll>
 
