@@ -20,7 +20,7 @@
     --accent-foreground: 240 5.9% 10%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
+    --border: 0 0% 98%;
     --input: 240 3.7% 15.9%;
     --ring: 180 80% 70%;
     --chart-1: 220 70% 50%;
@@ -64,9 +64,43 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-color: #0a0a2a;
+    overflow-x: hidden;
+  }
+
+  .stars,
+  .twinkling {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .stars {
+    background: #0a0a2a url(https://www.script-tutorials.com/demos/360/images/stars.png) repeat top center;
+    z-index: -2;
+  }
+
+  .twinkling {
+    background: transparent url(https://www.script-tutorials.com/demos/360/images/twinkling.png) repeat top center;
+    z-index: -1;
+    animation: move-twink-back 200s linear infinite;
+  }
+
+  @keyframes move-twink-back {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: -10000px 5000px;
+    }
   }
 
   .glass-card {
-    @apply backdrop-blur-lg bg-card/70 border border-foreground/30;
+    @apply backdrop-blur-lg bg-card/70 border;
   }
 }
