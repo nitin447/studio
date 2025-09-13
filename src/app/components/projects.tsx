@@ -29,6 +29,14 @@ const projectsData = [
     githubUrl: 'https://github.com/nitin447/Uber_Dynamic_Fare_Optimization_Engine',
     liveUrl: 'https://uberdynamicfareoptimizationengine-mdskrzc6pnaqtqgry4pqh5.streamlit.app/',
   },
+  {
+    id: 'project-3',
+    title: 'Breast Cancer Predictor (Hybrid ML + Explainable AI)',
+    description: 'A Hybrid Breast Cancer Predictor Tool that combines the power of Neural Networks with a Rule-based Explainable AI system to predict whether a tumor is malignant or benign.',
+    tags: ['Python', 'Streamlit', 'scikit-learn', 'Explainable AI', 'Neural Networks', 'Pandas'],
+    githubUrl: 'https://github.com/nitin447/Breast-Cancer-Prediction-Using-Neural-Networks-.git',
+    liveUrl: 'https://nlyldpisrjvcxmvkhv837n.streamlit.app/',
+  },
 ];
 
 export default function Projects() {

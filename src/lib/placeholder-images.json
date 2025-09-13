@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -11,6 +12,12 @@
       "description": "A placeholder for the second project.",
       "imageUrl": "https://picsum.photos/seed/p2/600/400",
       "imageHint": "neural network"
+    },
+    {
+      "id": "project-3",
+      "description": "A placeholder for the third project.",
+      "imageUrl": "https://picsum.photos/seed/p3/600/400",
+      "imageHint": "cancer prediction"
     },
     {
       "id": "about-me",
