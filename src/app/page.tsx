@@ -6,7 +6,6 @@ import Header from "@/app/components/header";
 import Hero from "@/app/components/hero";
 import Experience from "@/app/components/experience";
 import Projects from "@/app/components/projects";
-import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
@@ -15,7 +14,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         
-        <div className="space-y-16 sm:space-y-24 my-16 sm:my-24">
+        <div className="space-y-24 sm:space-y-32 my-24 sm:my-32">
           <section id="about">
             <About />
           </section>
