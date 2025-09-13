@@ -1,0 +1,54 @@
+import dynamic from 'next/dynamic';
+import { Button } from '@/components/ui/button';
+import { ArrowDown } from 'lucide-react';
+
+const ThreeScene = dynamic(() => import('@/app/components/three-scene'), {
+  ssr: false,
+  loading: () => <div className="absolute inset-0 bg-background" />,
+});
+
+const Hero = () => {
+  const handleScrollDown = () => {
+    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+  };
+  
+  return (
+    <section id="hero" className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden">
+      <ThreeScene />
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-black/20">
+        <div className="relative z-10 px-4">
+          <h1 className="text-5xl font-extrabold tracking-tight text-white font-headline sm:text-6xl md:text-7xl lg:text-8xl">
+            Nitin Sharma
+          </h1>
+          <p className="mt-4 max-w-2xl mx-auto text-lg text-gray-200 sm:text-xl md:text-2xl">
+            Full-Stack Developer & Creative Technologist
+          </p>
+          <div className="mt-8 flex justify-center gap-4">
+            <Button 
+              size="lg" 
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              Get in Touch
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="text-white border-white hover:bg-white hover:text-primary"
+              onClick={() => document.querySelector('#projects')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              View My Work
+            </Button>
+          </div>
+        </div>
+      </div>
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10">
+          <Button variant="ghost" size="icon" className="text-white animate-bounce" onClick={handleScrollDown}>
+            <ArrowDown className="h-6 w-6" />
+          </Button>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
