@@ -14,8 +14,8 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         
-        <div className="space-y-24 sm:space-y-32">
-          <section id="about" className="pt-24 sm:pt-32">
+        <div className="space-y-24 sm:space-y-32 my-24 sm:my-32">
+          <section id="about">
             <About />
           </section>
 
@@ -31,7 +31,7 @@ export default function Home() {
             <Certifications />
           </section>
           
-          <section id="contact" className="pb-24 sm:pb-32">
+          <section id="contact">
             <Contact />
           </section>
         </div>

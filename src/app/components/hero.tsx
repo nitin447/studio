@@ -6,7 +6,7 @@ import { ArrowDown } from 'lucide-react';
 
 const ThreeScene = dynamic(() => import('@/app/components/three-scene'), {
   ssr: false,
-  loading: () => <div className="absolute inset-0 bg-background" />,
+  loading: () => <div className="absolute inset-0 bg-transparent" />,
 });
 
 const Hero = () => {
@@ -17,7 +17,7 @@ const Hero = () => {
   return (
     <section id="hero" className="relative h-[calc(100vh-3.5rem)] w-full overflow-hidden">
       <ThreeScene />
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center bg-gradient-to-t from-background via-background/50 to-transparent">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <div className="relative z-10 px-4">
           <h1 className="text-5xl font-black tracking-tight font-headline sm:text-6xl md:text-7xl lg:text-8xl bg-clip-text text-transparent bg-gradient-to-br from-fuchsia-500 via-purple-500 to-orange-400">
             Nitin Sharma
