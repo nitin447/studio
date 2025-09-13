@@ -7,25 +7,25 @@ const certificationData = [
     title: 'Accenture North America Data Analytics and Visualization Job Simulation',
     issuer: 'Forage',
     date: 'January 2025',
-    url: '#',
+    url: 'https://forage-uploads-prod.s3.amazonaws.com/completion-certificates/T6kdcdKSTfg2aotxT/hzmoNKtzvAzXsEqx8_T6kdcdKSTfg2aotxT_Wj7PC4QZPdfF8Amxj_1736353814905_completion_certificate.pdf',
   },
   {
     title: 'Certification Course on Data Analytics',
     issuer: 'Tutedude Pvt Ltd.',
     date: 'N/A',
-    url: '#',
+    url: 'https://upskill.tutedude.com/certificate/TD-NITI-DA-1232',
   },
   {
     title: 'Intermediate MySQL',
     issuer: 'HackerRank',
     date: 'N/A',
-    url: '#',
+    url: 'https://www.hackerrank.com/certificates/759a57d4c456',
   },
   {
     title: 'Gen AI for Fraud Detection Analytics Course',
     issuer: 'Coursera',
     date: 'N/A',
-    url: '#',
+    url: 'https://www.coursera.org/account/accomplishments/verify/KCU829V54ZTL',
   },
 ];
 
