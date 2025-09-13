@@ -67,6 +67,6 @@
   }
 
   .glass-card {
-    @apply backdrop-blur-lg bg-card/70 border border-black;
+    @apply backdrop-blur-lg bg-card/70 border border-foreground/30;
   }
 }
