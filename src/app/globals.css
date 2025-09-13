@@ -63,18 +63,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    background-color: #020024;
-    background-image: 
-      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #000000 100%);
-  }
-  .dark body {
-    background-color: #020024;
-    background-image: 
-      radial-gradient(ellipse at bottom, #020024 0%, #090979 50%, #000000 100%);
+    @apply bg-transparent text-foreground;
   }
 
   .glass-card {
-    @apply bg-card/70 backdrop-blur-lg border border-black;
+    @apply backdrop-blur-lg border border-black;
   }
 }
