@@ -31,7 +31,7 @@ const projectsData = [
   },
   {
     id: 'project-3',
-    title: 'Breast cancer Predictor using Neural networks',
+    title: 'Breast Cancer Predictor using Neural Networks',
     description: 'A tool that uses a Neural Network to predict whether a breast cancer tumor is malignant or benign based on provided data.',
     tags: ['Python', 'Streamlit', 'scikit-learn', 'Explainable AI', 'Neural Networks', 'Pandas'],
     githubUrl: 'https://github.com/nitin447/Breast-Cancer-Prediction-Using-Neural-Networks-.git',
