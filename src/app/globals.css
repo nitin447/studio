@@ -64,7 +64,7 @@
   }
   body {
     @apply bg-background text-foreground;
-    background-image: linear-gradient(to bottom right, hsl(260 100% 90%), hsl(220 100% 90%));
+    background-image: linear-gradient(to bottom right, hsl(260 100% 80%), hsl(220 100% 80%));
   }
   .dark body {
     background-image: linear-gradient(to bottom right, hsl(260 40% 10%), hsl(220 40% 10%));
