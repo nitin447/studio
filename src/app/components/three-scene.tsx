@@ -25,12 +25,12 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x3b82f6, // Primary color for light theme
+      color: 0x5c80a8, // Primary color
       metalness: 0.6,
       roughness: 0.2,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0x8b5cf6, // Accent for light theme
+      color: 0xd96645, // Accent color
       transparent: true,
       opacity: 0.3,
     });
@@ -78,7 +78,7 @@ const ThreeScene = () => {
     particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
     const particlesMaterial = new THREE.PointsMaterial({
         size: 0.05,
-        color: 0x333333,
+        color: 0x3d3531,
         transparent: true,
         opacity: 0.5,
         blending: THREE.AdditiveBlending,
@@ -89,7 +89,7 @@ const ThreeScene = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x3b82f6, 3, 100);
+    const pointLight = new THREE.PointLight(0x5c80a8, 3, 100);
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
@@ -160,13 +160,13 @@ const ThreeScene = () => {
 
       target.x = (mouse.x * 0.0005);
       target.y = (mouse.y * 0.0005);
-
+      
       const currentQuaternion = camera.quaternion.clone();
       camera.position.x += 0.05 * (target.x - camera.position.x);
       camera.position.y += 0.05 * (target.y - camera.position.y);
       camera.lookAt(scene.position);
       const targetQuaternion = camera.quaternion.clone();
-
+      
       camera.quaternion.copy(currentQuaternion);
       camera.quaternion.slerp(targetQuaternion, 0.05);
 
