@@ -29,6 +29,14 @@ const projectsData = [
     githubUrl: 'https://github.com/nitin447',
     liveUrl: '#',
   },
+  {
+    id: 'project-3',
+    title: 'Data Visualization Dashboard',
+    description: 'A comprehensive data visualization dashboard showcasing sales analytics and performance metrics, built with modern data science tools.',
+    tags: ['Power BI', 'SQL', 'Data Visualization', 'Matplotlib'],
+    githubUrl: 'https://github.com/nitin447',
+    liveUrl: '#',
+  },
 ];
 
 export default function Projects() {
