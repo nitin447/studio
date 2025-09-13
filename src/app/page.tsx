@@ -6,10 +6,11 @@ import Header from "@/app/components/header";
 import Hero from "@/app/components/hero";
 import Experience from "@/app/components/experience";
 import Projects from "@/app/components/projects";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
         <Hero />
@@ -18,7 +19,7 @@ export default function Home() {
           <About />
         </section>
 
-        <section id="projects" className="py-16 sm:py-24 bg-card">
+        <section id="projects" className="py-16 sm:py-24">
           <Projects />
         </section>
 
@@ -26,7 +27,7 @@ export default function Home() {
           <Experience />
         </section>
         
-        <section id="certificates" className="py-16 sm:py-24 bg-card">
+        <section id="certificates" className="py-16 sm:py-24">
           <Certifications />
         </section>
         

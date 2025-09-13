@@ -45,7 +45,7 @@ export default function Contact() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
         <div className="space-y-8">
-          <Card className="p-6 flex items-center bg-card">
+          <Card className="p-6 flex items-center glass-card">
             <div className="p-3 bg-accent/20 rounded-full mr-4">
               <Mail className="h-6 w-6 text-accent" />
             </div>
@@ -56,7 +56,7 @@ export default function Contact() {
               </a>
             </div>
           </Card>
-          <Card className="p-6 flex items-center bg-card">
+          <Card className="p-6 flex items-center glass-card">
             <div className="p-3 bg-accent/20 rounded-full mr-4">
               <Phone className="h-6 w-6 text-accent" />
             </div>
@@ -67,7 +67,7 @@ export default function Contact() {
           </Card>
         </div>
 
-        <Card>
+        <Card className="glass-card">
           <CardHeader>
             <CardTitle className="font-headline text-2xl">Send a Message</CardTitle>
             <CardDescription>I'll get back to you as soon as possible.</CardDescription>

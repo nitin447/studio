@@ -38,7 +38,7 @@ export default function Experience() {
           >
             <div className="md:absolute top-5 left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary border-4 border-card hidden md:block"></div>
             <Card
-              className={`md:w-[calc(50%-2.5rem)] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 mx-auto`}
+              className={`glass-card md:w-[calc(50%-2.5rem)] transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 mx-auto`}
             >
               <CardHeader>
                 <CardTitle className="font-headline text-xl">{exp.role}</CardTitle>

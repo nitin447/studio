@@ -47,7 +47,7 @@ export default function Projects() {
         {projectsData.map((project) => {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
           return (
-            <Card key={project.id} className="flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+            <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
               <CardHeader className="p-0">
                 {projectImage && (
                   <Image

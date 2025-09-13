@@ -28,7 +28,7 @@ export default function About() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-center">
         <div className="md:col-span-1 flex justify-center">
-          <Card className="w-[300px] h-[300px] rounded-full overflow-hidden shadow-2xl border-4 border-primary/20">
+          <Card className="w-[300px] h-[300px] rounded-full overflow-hidden shadow-2xl border-4 border-primary/20 glass-card">
             {aboutImage && (
               <Image
                 src={aboutImage.imageUrl}
