@@ -26,7 +26,7 @@ const Hero = () => {
             Data Analyst | ML Engineer
           </p>
            <p className="mt-2 max-w-2xl mx-auto text-md text-muted-foreground sm:text-lg bg-clip-text text-transparent bg-gradient-to-r from-teal-300 via-blue-400 to-purple-400">
-            B.Tech Student at NIT Durgapur
+            B.Tech from NIT Durgapur
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Button 
