@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 210 40% 96.1%;
-    --foreground: 222.2 47.4% 11.2%;
-    --card: 210 40% 100%;
-    --card-foreground: 222.2 47.4% 11.2%;
-    --popover: 210 40% 100%;
-    --popover-foreground: 222.2 47.4% 11.2%;
-    --primary: 262 84% 58%;
+    --background: 200 100% 90%;
+    --foreground: 224 71% 4%;
+    --card: 200 60% 96%;
+    --card-foreground: 224 71% 4%;
+    --popover: 200 60% 96%;
+    --popover-foreground: 224 71% 4%;
+    --primary: 210 90% 50%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 210 40% 98%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-    --accent: 338 88% 56%;
+    --secondary: 200 50% 94%;
+    --secondary-foreground: 224 71% 4%;
+    --muted: 200 50% 94%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 250 90% 60%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 47.4% 11.2%;
+    --border: 200 40% 88%;
+    --input: 200 40% 88%;
+    --ring: 210 90% 50%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -31,25 +31,25 @@
     --radius: 0.5rem;
   }
   .dark {
-    --background: 224 71% 4%;
+    --background: 210 30% 12%;
     --foreground: 210 40% 98%;
-    --card: 224 71% 8%;
+    --card: 210 30% 16%;
     --card-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
+    --popover: 210 30% 12%;
     --popover-foreground: 210 40% 98%;
-    --primary: 262 84% 58%;
+    --primary: 210 90% 50%;
     --primary-foreground: 210 40% 98%;
-    --secondary: 217 33% 17%;
+    --secondary: 210 30% 20%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
+    --muted: 210 30% 20%;
     --muted-foreground: 215 20% 65%;
-    --accent: 338 88% 56%;
+    --accent: 250 90% 60%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 262 84% 58%;
+    --border: 210 30% 24%;
+    --input: 210 30% 24%;
+    --ring: 210 90% 50%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;

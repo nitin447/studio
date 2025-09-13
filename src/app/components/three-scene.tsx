@@ -25,12 +25,12 @@ const ThreeScene = () => {
     const connections = new THREE.Group();
     const nodeGeometry = new THREE.SphereGeometry(0.5, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
-      color: 0x673AB7, // Primary color for light theme
+      color: 0x3b82f6, // Primary color for light theme
       metalness: 0.6,
       roughness: 0.2,
     });
     const connectionMaterial = new THREE.LineBasicMaterial({
-      color: 0xE91E63, // Accent for light theme
+      color: 0x8b5cf6, // Accent for light theme
       transparent: true,
       opacity: 0.3,
     });
@@ -89,7 +89,7 @@ const ThreeScene = () => {
     const ambientLight = new THREE.AmbientLight(0xffffff, 1.5);
     scene.add(ambientLight);
 
-    const pointLight = new THREE.PointLight(0x673AB7, 3, 100);
+    const pointLight = new THREE.PointLight(0x3b82f6, 3, 100);
     pointLight.position.set(0, 0, 0);
     scene.add(pointLight);
 
@@ -134,11 +134,15 @@ const ThreeScene = () => {
       connectionLines.forEach(line => {
         const positions = (line.geometry.attributes.position as THREE.BufferAttribute).array as Float32Array;
         
-        const startPointVec = new THREE.Vector3(positions[0], positions[1], positions[2]);
-        const endPointVec = new THREE.Vector3(positions[3], positions[4], positions[5]);
-
-        const startNode = nodes.find(n => n.position.equals(startPointVec));
-        const endNode = nodes.find(n => n.position.equals(endPointVec));
+        let startNode, endNode;
+        for(const node of nodes) {
+            if (node.position.x === positions[0] && node.position.y === positions[1] && node.position.z === positions[2]) {
+                startNode = node;
+            }
+            if (node.position.x === positions[3] && node.position.y === positions[4] && node.position.z === positions[5]) {
+                endNode = node;
+            }
+        }
 
         if (startNode && endNode) {
             const posAttr = line.geometry.attributes.position as THREE.BufferAttribute;
