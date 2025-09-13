@@ -16,7 +16,7 @@ const projectsData = [
   {
     id: 'project-1',
     title: 'Bike Dekho Analysis using Python EDA',
-    description: 'Conducted a detailed exploratory data analysis using python on bike-related customer data to identify key trends, customer preferences, and brand performances.',
+    description: 'This project performs an in-depth Exploratory Data Analysis (EDA) on the "Bike Dekho" dataset. By leveraging Python libraries like Pandas, NumPy, Matplotlib, and Seaborn, it uncovers valuable insights into customer behavior, popular bike models, and pricing trends. The analysis helps in understanding market dynamics and identifying key factors that influence bike sales and pricing.',
     tags: ['Python', 'EDA', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
     githubUrl: 'https://github.com/nitin447/Bike-Dekho-Analysis-Using-Python.git',
     liveUrl: 'https://bike-dekho-analysis-using-python-d3duq3kxafyamobemt6yuy.streamlit.app/',
@@ -24,7 +24,7 @@ const projectsData = [
   {
     id: 'project-2',
     title: "Uber's Dynamic Fare Optimization Engine",
-    description: 'An AI-powered pricing system that predicts ride fares using Neural Networks, optimizes prices through Reinforcement Learning, and explains decisions with SHAP.',
+    description: "This project introduces an intelligent, multi-faceted system for Uber's fare pricing. It leverages a Neural Network to accurately predict fare prices based on historical data. A Reinforcement Learning model then optimizes these prices in real-time to maximize revenue while balancing supply and demand. Crucially, SHAP (SHapley Additive exPlanations) is integrated to provide transparency and explain the AI's pricing decisions, making the model interpretable.",
     tags: ['Neural Networks', 'Reinforcement Learning', 'SHAP', 'Streamlit'],
     githubUrl: 'https://github.com/nitin447/Uber_Dynamic_Fare_Optimization_Engine.git',
     liveUrl: 'https://uberdynamicfareoptimizationengine-mdskrzc6pnaqtqgry4pqh5.streamlit.app/',
