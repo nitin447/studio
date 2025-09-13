@@ -15,12 +15,12 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         
-        <div className="container mx-auto px-4 space-y-24 sm:space-y-32 my-24 sm:my-32">
+        <div className="container mx-auto px-4 space-y-24 sm:space-y-32">
           <AnimateOnScroll
             animationClassName="animate-fade-in-up"
             hiddenClassName="opacity-0 translate-y-10"
           >
-            <section id="about" className="glass-card p-8 rounded-xl">
+            <section id="about" className="glass-card p-8 rounded-xl mt-24 sm:mt-32">
               <About />
             </section>
           </AnimateOnScroll>
@@ -56,7 +56,7 @@ export default function Home() {
             animationClassName="animate-fade-in-up"
             hiddenClassName="opacity-0 translate-y-10"
           >
-            <section id="contact" className="glass-card p-8 rounded-xl">
+            <section id="contact" className="glass-card p-8 rounded-xl mb-24 sm:mb-32">
               <Contact />
             </section>
           </AnimateOnScroll>
