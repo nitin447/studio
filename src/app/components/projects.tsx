@@ -40,6 +40,13 @@ const projectsData = [
     githubUrl: 'https://github.com/nitin447/Breast-Cancer-Prediction-Using-Neural-Networks-.git',
     liveUrl: 'https://nlyldpisrjvcxmvkhv837n.streamlit.app/',
   },
+   {
+    id: 'project-4',
+    title: 'Netflix Movies and TV Shows Data Analysis using SQL',
+    description: "This project involves a comprehensive analysis of Netflix's movies and TV shows data using SQL. The goal is to extract valuable insights and answer various business questions based on the dataset.",
+    tags: ['SQL', 'Data Analysis', 'Netflix'],
+    githubUrl: 'https://github.com/nitin447/Netflix-Data-Analysis-Using-SQL.git',
+  },
 ];
 
 export default function Projects() {
@@ -75,7 +82,7 @@ export default function Projects() {
               <div className="flex flex-col flex-grow p-6">
                 <CardHeader className="p-0">
                     <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
-                    <Collapsible className="mt-2" defaultOpen={true}>
+                    <Collapsible className="mt-2">
                       <CollapsibleContent>
                         <CardDescription>
                            <Typewriter text={project.description} speed={10} />
@@ -106,12 +113,14 @@ export default function Projects() {
                         GitHub
                       </a>
                     </Button>
-                    <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="mr-2 h-4 w-4" />
-                        Live Demo
-                      </a>
-                    </Button>
+                    {project.liveUrl && (
+                      <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          <ExternalLink className="mr-2 h-4 w-4" />
+                          Live Demo
+                        </a>
+                      </Button>
+                    )}
                   </div>
                 </CardFooter>
               </div>
