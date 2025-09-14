@@ -10,7 +10,7 @@
     {
       "id": "project-2",
       "description": "A placeholder for the second project.",
-      "imageUrl": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=600&h=400&fit=crop",
+      "imageUrl": "https://picsum.photos/seed/uber/600/300",
       "imageHint": "fare optimization"
     },
     {
@@ -22,7 +22,7 @@
     {
       "id": "about-me",
       "description": "A professional photo of Nitin Sharma.",
-      "imageUrl": "https://raw.githubusercontent.com/nitin447/Portfolio/main/public/n3.jpg",
+      "imageUrl": "https://raw.githubusercontent.com/nitin447/Portfolio/main/n3.jpg",
       "imageHint": "professional portrait"
     }
   ]
