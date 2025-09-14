@@ -25,15 +25,6 @@ export default function Home() {
               <About />
             </section>
           </AnimateOnScroll>
-          
-          <AnimateOnScroll
-            animationClassName="animate-fade-in-up"
-            hiddenClassName="opacity-0 translate-y-10"
-          >
-            <section id="quotes" className="glass-card p-8 rounded-xl">
-              <Quotes />
-            </section>
-          </AnimateOnScroll>
 
           <AnimateOnScroll
             animationClassName="animate-fade-in-up"
@@ -68,6 +59,15 @@ export default function Home() {
           >
             <section id="contact" className="glass-card p-8 rounded-xl">
               <Contact />
+            </section>
+          </AnimateOnScroll>
+          
+          <AnimateOnScroll
+            animationClassName="animate-fade-in-up"
+            hiddenClassName="opacity-0 translate-y-10"
+          >
+            <section id="quotes" className="glass-card p-8 rounded-xl">
+              <Quotes />
             </section>
           </AnimateOnScroll>
         </div>

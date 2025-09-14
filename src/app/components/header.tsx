@@ -10,11 +10,11 @@ import { cn } from '@/lib/utils';
 
 const navItems = [
   { name: 'About', href: '#about' },
-  { name: 'Quotes', href: '#quotes' },
   { name: 'Projects', href: '#projects' },
   { name: 'Experience', href: '#experience' },
   { name: 'Certificates', href: '#certificates' },
   { name: 'Contact', href: '#contact' },
+  { name: 'Quotes', href: '#quotes' },
 ];
 
 export default function Header() {
