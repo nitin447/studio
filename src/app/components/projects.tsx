@@ -58,14 +58,16 @@ export default function Projects() {
             <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
               <CardHeader className="p-0">
                 {projectImage && (
-                  <Image
-                    src={projectImage.imageUrl}
-                    alt={project.title}
-                    width={600}
-                    height={400}
-                    className="w-full h-48 object-contain"
-                    data-ai-hint={projectImage.imageHint}
-                  />
+                  <div className="aspect-video bg-muted/30">
+                    <Image
+                      src={projectImage.imageUrl}
+                      alt={project.title}
+                      width={600}
+                      height={400}
+                      className="w-full h-full object-contain"
+                      data-ai-hint={projectImage.imageHint}
+                    />
+                  </div>
                 )}
                 <div className="p-6">
                   <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
