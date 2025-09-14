@@ -56,49 +56,50 @@ export default function Projects() {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
           return (
             <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/80 h-[700px]">
-              <CardHeader className="p-0">
+              <div className="flex-shrink-0">
                 {projectImage && (
-                  <div className="aspect-video bg-muted/30">
+                  <div className="relative h-64 bg-muted/30">
                     <Image
                       src={projectImage.imageUrl}
                       alt={project.title}
-                      width={600}
-                      height={300}
-                      className="w-full h-full object-cover"
+                      fill
+                      className="object-cover"
                       data-ai-hint={projectImage.imageHint}
                     />
                   </div>
                 )}
-                <div className="p-6">
-                  <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
-                   <CardDescription className="mt-2 h-36 overflow-hidden">{project.description}</CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent className="flex-grow p-6 pt-0">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <Badge key={tag} variant="outline">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter className="p-6 pt-0 mt-auto">
-                <div className="flex justify-start gap-2 w-full">
-                  <Button variant="outline" asChild>
-                    <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                      <Github className="mr-2 h-4 w-4" />
-                      GitHub
-                    </a>
-                  </Button>
-                  <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
-                    <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                       <ExternalLink className="mr-2 h-4 w-4" />
-                      Live Demo
-                    </a>
-                  </Button>
-                </div>
-              </CardFooter>
+              </div>
+              <div className="flex flex-col flex-grow p-6">
+                <CardHeader className="p-0">
+                    <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
+                    <CardDescription className="mt-2 h-36 overflow-hidden">{project.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow p-0 pt-4">
+                  <div className="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <Badge key={tag} variant="outline">
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter className="p-0 pt-6 mt-auto">
+                  <div className="flex justify-start gap-2 w-full">
+                    <Button variant="outline" asChild>
+                      <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" />
+                        GitHub
+                      </a>
+                    </Button>
+                    <Button className="bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Live Demo
+                      </a>
+                    </Button>
+                  </div>
+                </CardFooter>
+              </div>
             </Card>
           );
         })}
