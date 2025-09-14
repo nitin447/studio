@@ -12,6 +12,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Github, ExternalLink, ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import Typewriter from './typewriter';
 
 
 const projectsData = [
@@ -76,7 +77,9 @@ export default function Projects() {
                     <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
                     <Collapsible className="mt-2" defaultOpen={true}>
                       <CollapsibleContent>
-                        <CardDescription>{project.description}</CardDescription>
+                        <CardDescription>
+                           <Typewriter text={project.description} speed={10} />
+                        </CardDescription>
                       </CollapsibleContent>
                       <CollapsibleTrigger asChild>
                         <Button variant="link" className="p-0 h-auto text-primary group">
