@@ -65,7 +65,7 @@ export default function Projects() {
                       alt={project.title}
                       width={600}
                       height={400}
-                      className={`w-full h-full ${isBikeProject ? 'object-scale-down p-4' : 'object-cover'}`}
+                      className={`w-full h-full ${isBikeProject ? 'object-contain p-4' : 'object-cover'}`}
                       data-ai-hint={projectImage.imageHint}
                     />
                   </div>
