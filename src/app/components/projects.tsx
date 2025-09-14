@@ -74,12 +74,12 @@ export default function Projects() {
               <div className="flex flex-col flex-grow p-6">
                 <CardHeader className="p-0">
                     <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
-                    <Collapsible className="mt-2">
+                    <Collapsible className="mt-2" defaultOpen={true}>
                       <CollapsibleContent>
                         <CardDescription>{project.description}</CardDescription>
                       </CollapsibleContent>
                       <CollapsibleTrigger asChild>
-                        <Button variant="link" className="p-0 h-auto text-primary">
+                        <Button variant="link" className="p-0 h-auto text-primary group">
                           Read More
                           <ChevronDown className="h-4 w-4 ml-1 transition-transform duration-300 group-data-[state=open]:rotate-180" />
                         </Button>
