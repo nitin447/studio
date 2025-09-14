@@ -54,6 +54,7 @@ export default function Projects() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
         {projectsData.map((project, index) => {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
+          const isBikeProject = project.id === 'project-1';
           return (
             <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
               <CardHeader className="p-0">
@@ -64,7 +65,7 @@ export default function Projects() {
                       alt={project.title}
                       width={600}
                       height={400}
-                      className="w-full h-full object-contain"
+                      className={`w-full h-full ${isBikeProject ? 'object-scale-down p-4' : 'object-cover'}`}
                       data-ai-hint={projectImage.imageHint}
                     />
                   </div>
