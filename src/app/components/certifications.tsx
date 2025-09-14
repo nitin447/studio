@@ -46,8 +46,8 @@ export default function Certifications() {
           <Card key={cert.title} className="glass-card flex flex-col transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
             <CardHeader>
               <div className="flex items-start space-x-4">
-                 <div className="p-3 bg-gradient-to-br from-purple-500 to-orange-400 rounded-full">
-                  <Award className="h-8 w-8 text-white flex-shrink-0" />
+                 <div className="p-3 bg-gradient-to-br from-primary via-accent to-fuchsia-500 rounded-full">
+                  <Award className="h-8 w-8 text-primary-foreground flex-shrink-0" />
                 </div>
                 <div>
                   <CardTitle className="font-headline text-xl">{cert.title}</CardTitle>
