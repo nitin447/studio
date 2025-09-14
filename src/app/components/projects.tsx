@@ -9,8 +9,10 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Github, ExternalLink } from 'lucide-react';
+import { Github, ExternalLink, ChevronDown } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+
 
 const projectsData = [
   {
@@ -72,7 +74,17 @@ export default function Projects() {
               <div className="flex flex-col flex-grow p-6">
                 <CardHeader className="p-0">
                     <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
-                    <CardDescription className="mt-2 h-36 overflow-hidden">{project.description}</CardDescription>
+                    <Collapsible className="mt-2">
+                      <CollapsibleContent>
+                        <CardDescription>{project.description}</CardDescription>
+                      </CollapsibleContent>
+                      <CollapsibleTrigger asChild>
+                        <Button variant="link" className="p-0 h-auto text-primary">
+                          Read More
+                          <ChevronDown className="h-4 w-4 ml-1 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+                        </Button>
+                      </CollapsibleTrigger>
+                    </Collapsible>
                 </CardHeader>
                 <CardContent className="flex-grow p-0 pt-4">
                   <div className="flex flex-wrap gap-2">
