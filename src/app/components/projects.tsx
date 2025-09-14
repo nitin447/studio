@@ -43,7 +43,7 @@ const projectsData = [
    {
     id: 'project-4',
     title: 'Netflix Movies and TV Shows Data Analysis using SQL',
-    description: "This project involves a comprehensive analysis of Netflix's movies and TV shows data using SQL. The goal is to extract valuable insights and answer various business questions based on the dataset.",
+    description: "This project conducts a deep-dive analysis of the Netflix dataset, leveraging advanced SQL techniques to uncover actionable insights. By performing complex queries, including joins, subqueries, and window functions, the analysis explores content distribution by country, identifies popular genres, and tracks trends in movie and TV show releases over time. The goal is to answer critical business questions that could inform content acquisition strategy, guide marketing efforts, and enhance user recommendations on the platform.",
     tags: ['SQL', 'Data Analysis', 'Netflix'],
     githubUrl: 'https://github.com/nitin447/Netflix-Data-Analysis-Using-SQL.git',
   },
