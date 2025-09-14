@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Typewriter from './typewriter';
 
 const technicalSkills = [
   'Python', 'SQL', 'Java', 'C', 'Pandas', 'Numpy', 'Matplotlib', 
@@ -14,6 +15,8 @@ const nonTechnicalSkills = ['Communication', 'Business Exposure', 'Time Manageme
 
 export default function About() {
   const aboutImage = PlaceHolderImages.find(p => p.id === 'about-me');
+  const objectiveText = "As a driven and analytical data science enthusiast, I aim to leverage my expertise in data analysis, statistical modeling, and machine learning to architect innovative, data-centric solutions. My goal is to transform complex datasets into actionable intelligence that not only drives strategic business decisions but also fuels significant growth and efficiency. I am passionate about continuous learning and contributing to challenging projects where I can make a tangible impact.";
+
 
   return (
     <div className="container mx-auto px-4">
@@ -46,7 +49,7 @@ export default function About() {
             Objective
           </h3>
           <p className="text-muted-foreground mb-6 text-base leading-relaxed">
-            As a driven and analytical data science enthusiast, I aim to leverage my expertise in data analysis, statistical modeling, and machine learning to architect innovative, data-centric solutions. My goal is to transform complex datasets into actionable intelligence that not only drives strategic business decisions but also fuels significant growth and efficiency. I am passionate about continuous learning and contributing to challenging projects where I can make a tangible impact.
+            <Typewriter text={objectiveText} speed={10} />
           </p>
           <h4 className="text-xl font-bold font-headline text-foreground mb-4">
             Technical Skills
