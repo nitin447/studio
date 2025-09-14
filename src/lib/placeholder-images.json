@@ -10,13 +10,13 @@
     {
       "id": "project-2",
       "description": "A placeholder for the second project.",
-      "imageUrl": "https://picsum.photos/seed/p2/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1579546929518-9e396f3cc809?q=80&w=600&h=400&fit=crop",
       "imageHint": "fare optimization"
     },
     {
       "id": "project-3",
       "description": "A placeholder for the third project.",
-      "imageUrl": "https://picsum.photos/seed/p3/600/400",
+      "imageUrl": "https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=600&h=400&fit=crop",
       "imageHint": "medical tech"
     },
     {
