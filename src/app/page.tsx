@@ -30,8 +30,8 @@ export default function Home() {
             animationClassName="animate-fade-in-up"
             hiddenClassName="opacity-0 translate-y-10"
           >
-            <section id="projects" className="glass-card p-8 rounded-xl">
-              <Projects />
+            <section id="experience" className="glass-card p-8 rounded-xl">
+              <Experience />
             </section>
           </AnimateOnScroll>
 
@@ -39,8 +39,8 @@ export default function Home() {
             animationClassName="animate-fade-in-up"
             hiddenClassName="opacity-0 translate-y-10"
           >
-            <section id="experience" className="glass-card p-8 rounded-xl">
-              <Experience />
+            <section id="projects" className="glass-card p-8 rounded-xl">
+              <Projects />
             </section>
           </AnimateOnScroll>
           
