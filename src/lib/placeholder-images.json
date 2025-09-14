@@ -22,7 +22,7 @@
     {
       "id": "about-me",
       "description": "A professional photo of Nitin Sharma.",
-      "imageUrl": "https://picsum.photos/seed/nitin/300/300",
+      "imageUrl": "https://raw.githubusercontent.com/nitin447/Portfolio/8bc6afa2b6f13c9d22a8e03543f28e48039d22df/public/images/n2p.jpg",
       "imageHint": "professional portrait"
     }
   ]
