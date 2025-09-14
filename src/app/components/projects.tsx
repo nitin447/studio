@@ -55,7 +55,7 @@ export default function Projects() {
         {projectsData.map((project) => {
           const projectImage = PlaceHolderImages.find((p) => p.id === project.id);
           return (
-            <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/80">
+            <Card key={project.id} className="glass-card flex flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:border-primary/80 h-[700px]">
               <CardHeader className="p-0">
                 {projectImage && (
                   <div className="aspect-video bg-muted/30">
@@ -70,8 +70,8 @@ export default function Projects() {
                   </div>
                 )}
                 <div className="p-6">
-                  <CardTitle className="font-headline text-2xl">{project.title}</CardTitle>
-                   <CardDescription className="mt-2">{project.description}</CardDescription>
+                  <CardTitle className="font-headline text-2xl h-16">{project.title}</CardTitle>
+                   <CardDescription className="mt-2 h-36 overflow-hidden">{project.description}</CardDescription>
                 </div>
               </CardHeader>
               <CardContent className="flex-grow p-6 pt-0">
@@ -83,7 +83,7 @@ export default function Projects() {
                   ))}
                 </div>
               </CardContent>
-              <CardFooter className="p-6 pt-0">
+              <CardFooter className="p-6 pt-0 mt-auto">
                 <div className="flex justify-start gap-2 w-full">
                   <Button variant="outline" asChild>
                     <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
